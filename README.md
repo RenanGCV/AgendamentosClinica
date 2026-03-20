@@ -1,6 +1,6 @@
 # 🏥 ClinicaApp — Sistema de Agendamento Inteligente para Clínicas Médicas
 
-Sistema fullstack para gerenciamento de consultas médicas com autenticação JWT, integração com ViaCEP e OpenWeatherMap, painel administrativo e interface moderna em Vue 3.
+Sistema fullstack para gerenciamento de consultas médicas com autenticação JWT, integração com ViaCEP e Open-Meteo, painel administrativo e interface moderna em Vue 3.
 
 ---
 
@@ -24,7 +24,7 @@ O **ClinicaApp** é um sistema completo de agendamento médico desenvolvido como
 - **Autenticação segura** com JWT e bcrypt
 - **Gestão de consultas** com validação de conflito de horário
 - **Preenchimento automático** de endereço via ViaCEP
-- **Alerta climático** usando OpenWeatherMap — avisa se haverá chuva na data da consulta
+- **Alerta climático** usando Open-Meteo — avisa se haverá chuva na data da consulta
 - **Painel administrativo** para secretários com filtros e ações de gestão
 
 ---
@@ -56,7 +56,7 @@ O **ClinicaApp** é um sistema completo de agendamento médico desenvolvido como
 | API | Uso |
 |---|---|
 | [ViaCEP](https://viacep.com.br) | Busca de endereço por CEP (gratuita) |
-| [OpenWeatherMap](https://openweathermap.org) | Previsão do tempo (plano gratuito) |
+| [Open-Meteo](https://open-meteo.com) | Previsão do tempo (100% gratuita, sem API key) |
 
 ---
 
@@ -80,7 +80,7 @@ O **ClinicaApp** é um sistema completo de agendamento médico desenvolvido como
 - Busca de endereço ao informar o CEP no formulário de agendamento
 - Preenchimento automático de logradouro, bairro, cidade e estado
 
-### 🌤️ Integração OpenWeatherMap
+### 🌤️ Integração Open-Meteo
 - Verificação automática da previsão do tempo para a cidade e data da consulta
 - Exibição de alerta visual se houver previsão de chuva ou trovoada
 
@@ -120,7 +120,7 @@ AgendamentoClinica/
 │       │   └── weather.js
 │       └── services/
 │           ├── viaCepService.js     # Integração ViaCEP
-│           └── weatherService.js   # Integração OpenWeatherMap
+│           └── weatherService.js   # Integração Open-Meteo
 └── frontend/
     ├── index.html
     ├── vite.config.js
@@ -156,8 +156,7 @@ AgendamentoClinica/
 
 ### Pré-requisitos
 - Node.js 18+
-- MongoDB rodando localmente (`mongod`) ou uma connection string do MongoDB Atlas
-- Chave de API do OpenWeatherMap (opcional — sistema funciona sem ela em modo demo)
+- MongoDB rodando localmente (`mongod` na porta 27017) ou uma connection string do MongoDB Atlas
 
 ### 1. Clonar e configurar o Backend
 
@@ -174,7 +173,6 @@ PORT=5000
 MONGO_URI=mongodb://localhost:27017/agendamento_clinica
 JWT_SECRET=troque_por_uma_chave_muito_forte_aqui_123!
 JWT_EXPIRES_IN=7d
-OPENWEATHER_API_KEY=sua_chave_aqui
 NODE_ENV=development
 ```
 
@@ -304,9 +302,16 @@ Authorization: Bearer <token>
     "city": "São Paulo",
     "date": "2026-04-15",
     "willRain": true,
-    "description": "chuva moderada",
-    "temperature": 22,
-    "humidity": 78
+    "description": "chuva leve",
+    "precipitationMm": 5.2,
+    "precipitationProbability": 80,
+    "temperature": {
+      "max": 25,
+      "min": 18,
+      "avg": 22
+    },
+    "weatherCode": 61,
+    "source": "Open-Meteo (gratuito)"
   }
 }
 ```
